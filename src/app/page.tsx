@@ -196,7 +196,7 @@ function HomeContent() {
               🔒 Please sign in to view news content
             </div>
             <p className="text-gray-400">
-              Use the "Sign in with Google" button above to access the latest news
+              Use the &quot;Sign in with Google&quot; button above to access the latest news
             </p>
           </div>
         ) : (
