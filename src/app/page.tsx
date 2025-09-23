@@ -61,12 +61,20 @@ function HomeContent() {
   const handleDateChange = (newDate: string) => {
     setSelectedDate(newDate);
     updateURL({ date: newDate });
+    // Set loading state immediately for better UX
+    if (user) {
+      setLoading(true);
+    }
   };
 
   // Handle category change
   const handleCategoryChange = (newCategory: NewsCategory) => {
     setSelectedCategory(newCategory);
     updateURL({ category: newCategory });
+    // Set loading state immediately for better UX
+    if (user) {
+      setLoading(true);
+    }
   };
 
   // Initialize Firebase auth
@@ -99,16 +107,26 @@ function HomeContent() {
       setLoading(false);
     }
 
-    fetchNews();
-  }, [selectedCategory, selectedDate, searchParams]);
+    // Only fetch news if user is logged in
+    if (user) {
+      fetchNews();
+    } else {
+      // Clear news when user is not logged in
+      setNews([]);
+      setLoading(false);
+    }
+  }, [selectedCategory, selectedDate, searchParams, user]);
 
   const handleSignIn = async () => {
     if (!auth) return;
     
     const provider = new GoogleAuthProvider();
     try {
+      setLoading(true); // Show loading state during sign in
       await signInWithPopup(auth, provider);
+      // Loading state will be managed by the useEffect that watches user changes
     } catch (error) {
+      setLoading(false); // Reset loading state on error
       alert('Sign in failed.');
     }
   };
@@ -117,8 +135,11 @@ function HomeContent() {
     if (!auth) return;
     
     try {
+      setLoading(true); // Show loading state during sign out
       await firebaseSignOut(auth);
+      // Loading state will be managed by the useEffect that watches user changes
     } catch (error) {
+      setLoading(false); // Reset loading state on error
       alert('Sign out failed.');
     }
   };
@@ -168,6 +189,15 @@ function HomeContent() {
         {loading ? (
           <div className="flex justify-center items-center h-64">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+          </div>
+        ) : !user ? (
+          <div className="flex flex-col items-center justify-center h-64 text-center">
+            <div className="text-yellow-400 text-lg mb-4">
+              🔒 Please sign in to view news content
+            </div>
+            <p className="text-gray-400">
+              Use the "Sign in with Google" button above to access the latest news
+            </p>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
