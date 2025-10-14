@@ -187,8 +187,16 @@ function HomeContent() {
         </div>
 
         {loading ? (
-          <div className="flex justify-center items-center h-64">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {Array.from({ length: 12 }, (_, index) => (
+              <div key={index} className="bg-gray-800 rounded-lg p-6 animate-pulse">
+                <div className="h-4 bg-gray-700 rounded mb-3"></div>
+                <div className="h-3 bg-gray-700 rounded mb-2"></div>
+                <div className="h-3 bg-gray-700 rounded mb-2 w-3/4"></div>
+                <div className="h-3 bg-gray-700 rounded mb-4 w-1/2"></div>
+                <div className="h-8 bg-gray-700 rounded"></div>
+              </div>
+            ))}
           </div>
         ) : !user ? (
           <div className="flex flex-col items-center justify-center h-64 text-center">
