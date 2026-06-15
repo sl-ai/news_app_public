@@ -12,7 +12,7 @@ describe('DatePicker', () => {
   it('renders date picker with label', () => {
     render(
       <DatePicker
-        selectedDate="2025-08-01"
+        selectedDate="2026-06-01"
         onDateChange={mockOnDateChange}
       />
     )
@@ -24,69 +24,67 @@ describe('DatePicker', () => {
   it('displays the selected date', () => {
     render(
       <DatePicker
-        selectedDate="2025-08-01"
+        selectedDate="2026-06-01"
         onDateChange={mockOnDateChange}
       />
     )
     
     const dateInput = screen.getByLabelText('Select Date:')
-    expect(dateInput).toHaveValue('2025-08-01')
+    expect(dateInput).toHaveValue('2026-06-01')
   })
 
   it('calls onDateChange when date is changed', () => {
     render(
       <DatePicker
-        selectedDate="2025-08-01"
+        selectedDate="2026-06-01"
         onDateChange={mockOnDateChange}
       />
     )
     
     const dateInput = screen.getByLabelText('Select Date:')
-    fireEvent.change(dateInput, { target: { value: '2025-08-15' } })
+    fireEvent.change(dateInput, { target: { value: '2026-06-04' } })
     
-    expect(mockOnDateChange).toHaveBeenCalledWith('2025-08-15')
+    expect(mockOnDateChange).toHaveBeenCalledWith('2026-06-04')
   })
 
   it('updates displayed date when prop changes', () => {
     const { rerender } = render(
       <DatePicker
-        selectedDate="2025-08-01"
+        selectedDate="2026-06-01"
         onDateChange={mockOnDateChange}
       />
     )
     
-    expect(screen.getByLabelText('Select Date:')).toHaveValue('2025-08-01')
+    expect(screen.getByLabelText('Select Date:')).toHaveValue('2026-06-01')
     
-    // Rerender with different date
     rerender(
       <DatePicker
-        selectedDate="2027-06-15"
+        selectedDate="2026-06-06"
         onDateChange={mockOnDateChange}
       />
     )
     
-    expect(screen.getByLabelText('Select Date:')).toHaveValue('2027-06-15')
+    expect(screen.getByLabelText('Select Date:')).toHaveValue('2026-06-06')
   })
 
   it('has correct date constraints', () => {
     render(
       <DatePicker
-        selectedDate="2025-08-01"
+        selectedDate="2026-06-01"
         onDateChange={mockOnDateChange}
       />
     )
     
     const dateInput = screen.getByLabelText('Select Date:')
     
-    // Calendar spans 2025-01-01 to 2030-12-31
-    expect(dateInput).toHaveAttribute('min', '2025-01-01')
-    expect(dateInput).toHaveAttribute('max', '2030-12-31')
+    expect(dateInput).toHaveAttribute('min', '2026-06-01')
+    expect(dateInput).toHaveAttribute('max', '2026-06-06')
   })
 
   it('has correct input type and styling classes', () => {
     render(
       <DatePicker
-        selectedDate="2025-08-01"
+        selectedDate="2026-06-01"
         onDateChange={mockOnDateChange}
       />
     )
@@ -103,7 +101,7 @@ describe('DatePicker', () => {
   it('has proper accessibility attributes', () => {
     render(
       <DatePicker
-        selectedDate="2025-08-01"
+        selectedDate="2026-06-01"
         onDateChange={mockOnDateChange}
       />
     )

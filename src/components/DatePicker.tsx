@@ -10,9 +10,9 @@ interface DatePickerProps {
 export default function DatePicker({ selectedDate, onDateChange }: DatePickerProps) {
   const [date, setDate] = useState(selectedDate);
   
-  // Set calendar year range: 2025 to 2030
-  const minDate = new Date('2025-01-01');
-  const maxDate = new Date('2030-12-31');
+  // Limit date selection to 6/1/2026 - 6/6/2026
+  const minDate = new Date('2026-06-01');
+  const maxDate = new Date('2026-06-06');
   
   const formatDateForInput = (date: Date): string => {
     return date.toISOString().split('T')[0];
