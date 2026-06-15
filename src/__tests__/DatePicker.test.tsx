@@ -55,34 +55,32 @@ describe('DatePicker', () => {
       />
     )
     
-    // Initially should show 2025-07-01
     expect(screen.getByLabelText('Select Date:')).toHaveValue('2025-08-01')
     
     // Rerender with different date
     rerender(
       <DatePicker
-        selectedDate="2025-08-25"
+        selectedDate="2027-06-15"
         onDateChange={mockOnDateChange}
       />
     )
     
-    // Should now show 2025-07-25
-    expect(screen.getByLabelText('Select Date:')).toHaveValue('2025-08-25')
+    expect(screen.getByLabelText('Select Date:')).toHaveValue('2027-06-15')
   })
 
   it('has correct date constraints', () => {
     render(
       <DatePicker
-        selectedDate="2025-07-01"
+        selectedDate="2025-08-01"
         onDateChange={mockOnDateChange}
       />
     )
     
     const dateInput = screen.getByLabelText('Select Date:')
     
-    // Should have min and max attributes with correct date range
-    expect(dateInput).toHaveAttribute('min', '2025-08-01')
-    expect(dateInput).toHaveAttribute('max', '2025-08-31')
+    // Calendar spans 2025-01-01 to 2030-12-31
+    expect(dateInput).toHaveAttribute('min', '2025-01-01')
+    expect(dateInput).toHaveAttribute('max', '2030-12-31')
   })
 
   it('has correct input type and styling classes', () => {

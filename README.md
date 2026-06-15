@@ -156,7 +156,7 @@ npm run test:headed
 - **File**: `.github/workflows/playwright.yml`
 - **Triggers**: Push/PR to main/master branches
 - **Process**:
-  1. Node.js 18 setup with npm caching
+  1. Node.js 22.16 setup with npm caching
   2. Dependency installation
   3. Application build
   4. Unit test execution with coverage
@@ -222,7 +222,7 @@ npm run build
 ## Technologies Used
 
 - React.js
-- Next.js 15
+- Next.js 16
 - TypeScript
 - Tailwind CSS
 - Firebase
